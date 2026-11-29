@@ -13,6 +13,9 @@ jobs:
   build-test-format:
     name: .NET ${{ matrix.tfm }} (SDK ${{ matrix.sdk }})
     runs-on: ubuntu-latest
+    # The .NET 12 preview SDK channel is not published yet (setup-dotnet fails to resolve
+    # '12.0' with quality 'preview'). Until it is, a failure in the preview job does not block merges.
+    continue-on-error: ${{ matrix.quality == 'preview' }}
     strategy:
       fail-fast: false
       matrix:
