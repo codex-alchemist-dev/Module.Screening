@@ -14,4 +14,8 @@
     <RepositoryUrl>https://github.com/codex-alchemist-dev/Cdax.Screening</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
   </PropertyGroup>
+  <!-- Target frameworks for this build. CI sets CdaxTfm per job (environment variable), one TFM per SDK. -->
+  <PropertyGroup>
+    <CdaxTfm Condition="'$(CdaxTfm)' == ''">net10.0;net11.0;net12.0</CdaxTfm>
+  </PropertyGroup>
 </Project>
