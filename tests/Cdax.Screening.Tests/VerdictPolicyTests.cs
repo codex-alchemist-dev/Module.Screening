@@ -1,7 +1,7 @@
-using Screening.Abstractions;
-using Screening.Policy;
+using Cdax.Screening.Abstractions;
+using Cdax.Screening.Policy;
 
-namespace Screening.Tests;
+namespace Cdax.Screening.Tests;
 
 public sealed class VerdictPolicyTests
 {

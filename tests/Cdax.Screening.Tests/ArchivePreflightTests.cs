@@ -1,7 +1,7 @@
-using Screening.Abstractions;
-using Screening.Archives;
+using Cdax.Screening.Abstractions;
+using Cdax.Screening.Archives;
 
-namespace Screening.Tests;
+namespace Cdax.Screening.Tests;
 
 public sealed class ArchivePreflightTests
 {

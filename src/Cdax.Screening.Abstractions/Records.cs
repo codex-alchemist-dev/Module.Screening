@@ -1,4 +1,4 @@
-namespace Screening.Abstractions;
+namespace Cdax.Screening.Abstractions;
 
 /// <summary>
 /// One thing to screen. The host supplies the source trust tag and the requester as opaque text;

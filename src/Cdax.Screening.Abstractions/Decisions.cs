@@ -1,4 +1,4 @@
-namespace Screening.Abstractions;
+namespace Cdax.Screening.Abstractions;
 
 /// <summary>
 /// The only three verdicts (doc 73 section 5). There is deliberately no "unknown" or "skipped":

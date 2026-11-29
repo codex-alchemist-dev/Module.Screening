@@ -8,9 +8,9 @@ Status: **implements a PROPOSED design** (Bazaar doc 73, content screening). Con
 
 | Project | Contents |
 |---|---|
-| `Module.Screening.Abstractions` | Verdict and decision types, reason codes, request and result records, `IScreeningProvider`, `IArchiveInspector`, `IScreeningQuarantineSink`, `IContentScreener`. |
-| `Module.Screening` | `FileTypeSniffer` (magic bytes, text check, file classes), `PolyglotDetector`, `ArchivePreflight` (declared sizes, ratios, path and link hazards), `ActualSizeBudget` (counts real bytes during extraction), `VerdictPolicy` (consensus and the tightening alternative). |
-| `tests/Module.Screening.Tests` | xUnit v3 tests on Microsoft.Testing.Platform. |
+| `Cdax.Screening.Abstractions` | Verdict and decision types, reason codes, request and result records, `IScreeningProvider`, `IArchiveInspector`, `IScreeningQuarantineSink`, `IContentScreener`. |
+| `Cdax.Screening` | `FileTypeSniffer` (magic bytes, text check, file classes), `PolyglotDetector`, `ArchivePreflight` (declared sizes, ratios, path and link hazards), `ActualSizeBudget` (counts real bytes during extraction), `VerdictPolicy` (consensus and the tightening alternative). |
+| `tests/Cdax.Screening.Tests` | xUnit v3 tests on Microsoft.Testing.Platform. |
 
 ## Rules this repository keeps
 
@@ -22,9 +22,9 @@ Status: **implements a PROPOSED design** (Bazaar doc 73, content screening). Con
 ## Build and test
 
 ```
-dotnet build Module.Screening.slnx -c Release
-dotnet test tests/Module.Screening.Tests/Module.Screening.Tests.csproj -c Release
-dotnet format Module.Screening.slnx --verify-no-changes
+dotnet build Cdax.Screening.slnx -c Release
+dotnet test tests/Cdax.Screening.Tests/Cdax.Screening.Tests.csproj -c Release
+dotnet format Cdax.Screening.slnx --verify-no-changes
 ```
 
 Target: .NET 11 (`global.json` pins the 11.0.100 SDK). Licence: AGPL-3.0-only. Copyright The Bazaar Authors.

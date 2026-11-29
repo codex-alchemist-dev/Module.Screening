@@ -1,7 +1,7 @@
 using System.Buffers.Binary;
-using Screening.Abstractions;
+using Cdax.Screening.Abstractions;
 
-namespace Screening.Sniffing;
+namespace Cdax.Screening.Sniffing;
 
 /// <summary>
 /// Detects the real type from magic bytes and a little structure (doc 73 section 6.3).

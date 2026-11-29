@@ -1,4 +1,4 @@
-namespace Screening.Abstractions;
+namespace Cdax.Screening.Abstractions;
 
 /// <summary>
 /// An antivirus or other scanning engine, implemented by a separate provider module.

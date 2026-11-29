@@ -1,6 +1,6 @@
-using Screening.Abstractions;
+using Cdax.Screening.Abstractions;
 
-namespace Screening.Archives;
+namespace Cdax.Screening.Archives;
 
 /// <summary>
 /// Metadata-only archive preflight (doc 73 section 6.4). Runs before anything is extracted and decides

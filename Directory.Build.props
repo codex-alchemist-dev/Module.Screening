@@ -11,7 +11,7 @@
     <Authors>The Bazaar Authors</Authors>
     <Copyright>Copyright (c) 2026 The Bazaar Authors</Copyright>
     <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
-    <RepositoryUrl>https://github.com/codex-alchemist-dev/Module.Screening</RepositoryUrl>
+    <RepositoryUrl>https://github.com/codex-alchemist-dev/Cdax.Screening</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
   </PropertyGroup>
 </Project>

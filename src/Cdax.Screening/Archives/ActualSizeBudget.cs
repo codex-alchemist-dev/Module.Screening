@@ -1,6 +1,6 @@
-using Screening.Abstractions;
+using Cdax.Screening.Abstractions;
 
-namespace Screening.Archives;
+namespace Cdax.Screening.Archives;
 
 /// <summary>Raised when an archive produces more bytes than its declared sizes or limits allow.</summary>
 public sealed class ArchiveBudgetExceededException : Exception

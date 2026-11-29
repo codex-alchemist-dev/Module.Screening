@@ -1,6 +1,6 @@
-using Screening.Abstractions;
+using Cdax.Screening.Abstractions;
 
-namespace Screening.Policy;
+namespace Cdax.Screening.Policy;
 
 /// <summary>The decision and reason code from combining provider results.</summary>
 public readonly record struct PolicyDecision(ScreenDecision Decision, string ReasonCode);

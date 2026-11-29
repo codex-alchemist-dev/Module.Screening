@@ -1,9 +1,9 @@
 using System.Text;
-using Screening.Abstractions;
-using Screening.Polyglot;
-using Screening.Sniffing;
+using Cdax.Screening.Abstractions;
+using Cdax.Screening.Polyglot;
+using Cdax.Screening.Sniffing;
 
-namespace Screening.Tests;
+namespace Cdax.Screening.Tests;
 
 public sealed class SnifferAndPolyglotTests
 {

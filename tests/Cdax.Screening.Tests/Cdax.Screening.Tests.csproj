@@ -11,7 +11,7 @@
     <Using Include="Xunit" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Module.Screening.Abstractions\Module.Screening.Abstractions.csproj" />
-    <ProjectReference Include="..\..\src\Module.Screening\Module.Screening.csproj" />
+    <ProjectReference Include="..\..\src\Cdax.Screening.Abstractions\Cdax.Screening.Abstractions.csproj" />
+    <ProjectReference Include="..\..\src\Cdax.Screening\Cdax.Screening.csproj" />
   </ItemGroup>
 </Project>

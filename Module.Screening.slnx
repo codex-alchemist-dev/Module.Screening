@@ -1,9 +1,0 @@
-<Solution>
-  <Folder Name="/src/">
-    <Project Path="src/Module.Screening.Abstractions/Module.Screening.Abstractions.csproj" />
-    <Project Path="src/Module.Screening/Module.Screening.csproj" />
-  </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/Module.Screening.Tests/Module.Screening.Tests.csproj" />
-  </Folder>
-</Solution>

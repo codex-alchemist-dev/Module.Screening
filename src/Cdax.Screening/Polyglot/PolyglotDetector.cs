@@ -1,6 +1,6 @@
-using Screening.Sniffing;
+using Cdax.Screening.Sniffing;
 
-namespace Screening.Polyglot;
+namespace Cdax.Screening.Polyglot;
 
 /// <summary>
 /// Looks for a second, independent format inside a file whose primary type is something else (doc 73 section 6.3).

@@ -2,6 +2,6 @@
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <Description>Contracts for untrusted-content screening: verdicts, providers, archive inspectors. No implementation and no third-party packages.</Description>
-    <PackageId>Module.Screening.Abstractions</PackageId>
+    <PackageId>Cdax.Screening.Abstractions</PackageId>
   </PropertyGroup>
 </Project>
