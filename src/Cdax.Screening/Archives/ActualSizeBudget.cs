@@ -5,6 +5,9 @@ namespace Cdax.Screening.Archives;
 /// <summary>Raised when an archive produces more bytes than its declared sizes or limits allow.</summary>
 public sealed class ArchiveBudgetExceededException : Exception
 {
+    /// <summary>Creates the exception.</summary>
+    /// <param name="reasonCode">The reason code, always <see cref="ReasonCodes.ArchiveBomb"/>.</param>
+    /// <param name="message">What was exceeded.</param>
     public ArchiveBudgetExceededException(string reasonCode, string message)
         : base(message)
     {
@@ -28,6 +31,9 @@ public sealed class ActualSizeBudget
     private long _entryCompressed;
     private long _entryActual;
 
+    /// <summary>Creates a budget for one archive.</summary>
+    /// <param name="limits">The caps to enforce.</param>
+    /// <param name="archiveCompressedTotal">Total declared compressed bytes of the archive.</param>
     public ActualSizeBudget(ArchiveLimits limits, long archiveCompressedTotal)
     {
         _limits = limits ?? throw new ArgumentNullException(nameof(limits));

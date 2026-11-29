@@ -14,8 +14,11 @@ namespace Cdax.Screening.Polyglot;
 /// </remarks>
 public static class PolyglotDetector
 {
+    /// <summary>A ZIP end-of-central-directory record was found in a file that is not a ZIP.</summary>
     public const string ZipEndInNonZip = "zip-eocd-in-non-zip";
+    /// <summary>A validated executable header was found after the start of an image or PDF.</summary>
     public const string ExecutableAfterHeader = "executable-after-header";
+    /// <summary>A PDF header was found after the start of an image.</summary>
     public const string PdfAfterImageHeader = "pdf-after-image-header";
 
     private const int _zipEocdSize = 22;

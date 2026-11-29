@@ -1,30 +1,40 @@
 # What this repository implements
 
-**Source design:** Bazaar `docs/design/73-content-screening.md`, status **PROPOSED**.
+**Source design:** Bazaar `docs/design/73-content-screening.md`, status **PROPOSED**. Nothing here is DECIDED. Every value is a PROPOSED default from doc 73 unless it says otherwise, and the code must be re-checked when that doc changes status.
 
-Nothing in this repository is DECIDED. Every value below is a PROPOSED default from doc 73, and the code must be re-checked when that doc changes status.
-
-## Implemented here
+## Covered
 
 | Doc 73 section | Where | Notes |
 |---|---|---|
-| 6.1 contracts (decision, request, verdict, provider, archive inspector, quarantine sink) | `Cdax.Screening.Abstractions` | `ScreenDecision` has exactly three members. `IContentScreener` has no implementation yet. |
-| 6.2 steps 3 and 5 (sniff, polyglot) | `Cdax.Screening/Sniffing`, `Cdax.Screening/Polyglot` | Polyglot covers ZIP end record in non-ZIP, validated PE and ELF after offset zero of image or PDF, and PDF after an image header. OLE in OOXML, SVG script blocks and ZIP-that-is-PDF are not implemented. |
-| 6.2 step 6 and 6.4 (archive preflight, declared sizes, hazards) | `Cdax.Screening/Archives/ArchivePreflight.cs` | Metadata-only. Structural zip checks that need raw headers (overlapping entries, descriptor mismatch, offsets outside the file) are not here yet. |
-| 6.4 actual-size enforcement | `Cdax.Screening/Archives/ActualSizeBudget.cs` | Counts bytes during extraction. Streams are supplied by the caller. |
-| 6.6 verdict policy (consensus and any-malicious-denies, over-size) | `Cdax.Screening/Policy/VerdictPolicy.cs` | Several results from one family count as one vote at the most severe outcome. |
+| 6.1 contracts | `Cdax.Screening.Abstractions` | `ScreenDecision` has exactly three members. `IContentScreener`, `IScreeningProvider`, `IArchiveInspector`, `IScreeningQuarantineSink`. |
+| 6.2 pipeline | `Cdax.Screening/Pipeline/ContentScreener.cs` | Size, seekability, hash, sniff, claim check, polyglot, archive preflight, provider scans, policy, verdict, quarantine hold. Providers run one after another. |
+| 6.3 sniffing and polyglot | `Cdax.Screening/Sniffing`, `Cdax.Screening/Polyglot` | Polyglot covers a ZIP end record in a non-ZIP, a validated PE or ELF after offset zero of an image or PDF, and a PDF after an image header. Raster signatures are not searched inside PDF or ZIP. |
+| 6.4 archive preflight and actual size | `Cdax.Screening/Archives` | Metadata-only preflight. Actual-size budget counts real bytes during extraction. |
+| 6.6 verdict policy | `Cdax.Screening/Policy/VerdictPolicy.cs` | Consensus and any-malicious-denies. Several results from one family count as one vote at the most severe outcome. Stale definitions count as unavailable. |
+| 6.8 quarantine linkage | `ContentScreener` calls `IScreeningQuarantineSink` | Review and Deny only. The sink owns storage and release. |
+| 6.9 remediation | `Cdax.Screening/Remediation/RemediationPlanner.cs` | Plans which members to strip. Building the derived archive is the host's job. |
+| 9.1 settings | `ScreeningSettings` | Ranges and ceilings from doc 73, checked by `Validate`. |
 
-## PROPOSED values used (doc 73 gives them as Bazaar's own proposals)
+## Not covered here
 
-- Archive limits: 2,000 entries, 1 GiB total, 100:1 aggregate, 300:1 per entry, path length 260, nesting default 0 with hard ceiling 4 (`ArchiveLimits`).
-- **Not in doc 73, added here as a placeholder:** per-entry maximum of 256 MiB and path length of 260. Both are operator settings (`ScreeningSettings`) with these defaults, and need owner confirmation before use.
+- **Providers** (ClamAV, VirusTotal, Windows Defender): separate modules.
+- **Pass two for archives**: the inspector contract returns metadata only, so members are not extracted and scanned one by one. The whole archive is scanned as bytes by each engine.
+- **Structural zip checks that need raw headers**: overlapping entries, descriptor mismatch, offsets outside the file.
+- **Format readers**: zip, tar, gzip and 7z readers are separate inspector modules.
+- **Verdict store, rescan and owner release**: host concerns. Release depends on Bazaar's approvals contracts, which this repository does not reference.
+- **Derived archive bytes** for remediation.
+- **Audit events** (doc 73 section 9.2): belong to the audit module.
+- **Kodo probes** (section 12): belong to the health module.
+- **OLE inside OOXML, SVG script blocks and ZIP-that-is-PDF** polyglot checks.
 
-## Not implemented here (other modules or later waves)
+## Values not in doc 73
 
-- Providers (ClamAV, VirusTotal, Windows Defender), the pipeline, the verdict store, rescan, the quarantine adapter and owner release (6.5, 6.7, 6.8). Release depends on Bazaar's approvals contracts, which this repository does not reference.
-- Archive format readers and the bounded member streams (`IArchiveInspector` returns metadata only).
-- Remediation (6.9), Kodo probes (section 12) and the client pane.
+These are placeholders, exposed as settings with the defaults shown, and need owner confirmation:
+
+- Per-entry size cap, 256 MiB, and path length cap, 260 characters (`MaxEntryBytes`, `MaxPathLength`).
+- Archive nesting: doc 73 section 9.1 says the default is "1 (no nested)"; section 6.4 says no nested archives by default. This library follows section 6.4 and uses 0. Owner to confirm.
+- The `MaxFileBytes` ceiling of `int.MaxValue` is a technical limit of the in-memory pipeline, not a doc value.
 
 ## Portability
 
-No Bazaar, Postgres or Windows reference. Principal, source trust and approvals are opaque text or deferred to the host, so the package stays usable outside Bazaar.
+No Bazaar, Postgres or Windows reference. Principals, source trust and approvals are opaque text or deferred to the host.

@@ -9,7 +9,9 @@ namespace Cdax.Screening.Sniffing;
 /// </summary>
 public static class FileTypeSniffer
 {
+    /// <summary>The type given to content that matches no known signature and is not text.</summary>
     public const string OctetStream = "application/octet-stream";
+    /// <summary>The type given to valid UTF-8 text with no control bytes.</summary>
     public const string Text = "text/plain";
 
     /// <summary>Detects the type from the leading bytes of a file (a few kilobytes is enough).</summary>
