@@ -14,8 +14,10 @@
     <RepositoryUrl>https://github.com/codex-alchemist-dev/Cdax.Screening</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
   </PropertyGroup>
-  <!-- Target frameworks for this build. CI sets CdaxTfm per job (environment variable), one TFM per SDK. -->
+  <!-- Target frameworks for this build. CI sets CdaxTfm per job (environment variable), one TFM per SDK.
+       Default is the LTS and stable lines; net12.0 (advisory preview) is added only with IncludeNet12=true. -->
   <PropertyGroup>
-    <CdaxTfm Condition="'$(CdaxTfm)' == ''">net10.0;net11.0;net12.0</CdaxTfm>
+    <CdaxTfm Condition="'$(CdaxTfm)' == '' And '$(IncludeNet12)' != 'true'">net10.0;net11.0</CdaxTfm>
+    <CdaxTfm Condition="'$(CdaxTfm)' == '' And '$(IncludeNet12)' == 'true'">net10.0;net11.0;net12.0</CdaxTfm>
   </PropertyGroup>
 </Project>
