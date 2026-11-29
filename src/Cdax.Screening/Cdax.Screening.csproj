@@ -2,6 +2,7 @@
   <PropertyGroup>
     <TargetFrameworks>$(CdaxTfm)</TargetFrameworks>
     <Description>Pure screening logic: magic-byte sniffing, polyglot signals, archive preflight, actual-size budget, verdict policy. No third-party packages.</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageId>Cdax.Screening</PackageId>
   </PropertyGroup>
   <ItemGroup>
