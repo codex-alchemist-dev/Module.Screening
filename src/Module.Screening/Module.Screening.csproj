@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Description>Pure screening logic: magic-byte sniffing, polyglot signals, archive preflight, actual-size budget, verdict policy. No third-party packages.</Description>
+    <PackageId>Module.Screening</PackageId>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Module.Screening.Abstractions\Module.Screening.Abstractions.csproj" />
+  </ItemGroup>
+</Project>
