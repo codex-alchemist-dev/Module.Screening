@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-format:
+    name: .NET ${{ matrix.tfm }} (SDK ${{ matrix.sdk }})
+    runs-on: ubuntu-latest
+    # The .NET 12 preview SDK channel is not published yet (setup-dotnet fails to resolve
+    # '12.0' with quality 'preview'). Until it is, a failure in the preview job does not block merges.
+    continue-on-error: ${{ matrix.quality == 'preview' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - sdk: "10.0.x"
+            quality: ga
+            tfm: net10.0
+          - sdk: "11.0.x"
+            quality: ga
+            tfm: net11.0
+          - sdk: "12.0.x"
+            quality: preview
+            tfm: net12.0
+    env:
+      CdaxTfm: ${{ matrix.tfm }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ matrix.sdk }}
+          dotnet-quality: ${{ matrix.quality }}
+
+      - name: Build
+        run: dotnet build Cdax.Screening.slnx -c Release
+
+      - name: Test
+        run: dotnet test tests/Cdax.Screening.Tests/Cdax.Screening.Tests.csproj -c Release
+
+      - name: Format check
+        run: dotnet format Cdax.Screening.slnx --verify-no-changes
